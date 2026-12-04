@@ -1,0 +1,22 @@
+directive @override(from: String!) on FIELD_DEFINITION
+
+type Booking @key(fields: "id") @extends {
+    id: ID! @external
+    promoCode: String @external
+    discountPercent: Float @override(from: "booking")
+    discountInfo: DiscountInfo @requires(fields: "promoCode")
+}
+
+type DiscountInfo {
+    isValid: Boolean!
+    originalDiscount: Float!
+    finalDiscount: Float!
+    description: String
+    expiresAt: String
+    applicableHotels: [ID!]!
+}
+
+type Query {
+    validatePromoCode(code: String!, hotelId: ID): DiscountInfo!
+    activePromoCodes: [DiscountInfo!]!
+}

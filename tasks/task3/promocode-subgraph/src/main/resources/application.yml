@@ -1,0 +1,5 @@
+server:
+  port: 4003
+
+monolith:
+  url: ${MONOLITH_URL:http://monolith:8080}

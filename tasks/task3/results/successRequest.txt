@@ -1,0 +1,37 @@
+curl -s -X POST http://localhost:4000/ \
+  -H "Content-Type: application/json" \
+  -H "userid: test-user-2" \
+  -d '{"query":"query { userBookings(userId: \"test-user-2\") { id promoCode discountPercent discountInfo { isValid originalDiscount finalDiscount description } hotel { id name city rating } } }"}'
+
+
+
+{
+  "data": {
+    "userBookings": [
+      {
+        "id": "2",
+        "promoCode": "TESTCODE1",
+        "discountPercent": 0,
+        "discountInfo": null,
+        "hotel": {
+          "id": "test-hotel-1",
+          "name": null,
+          "city": null,
+          "rating": null
+        }
+      },
+      {
+        "id": "4",
+        "promoCode": "TESTCODE1",
+        "discountPercent": 0,
+        "discountInfo": null,
+        "hotel": {
+          "id": "test-hotel-1",
+          "name": null,
+          "city": null,
+          "rating": null
+        }
+      }
+    ]
+  }
+}
