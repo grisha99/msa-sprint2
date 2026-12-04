@@ -1,0 +1,7 @@
+server:
+  port: 4001
+
+booking:
+  grpc:
+    host: ${BOOKING_GRPC_HOST:booking-service}
+    port: ${BOOKING_GRPC_PORT:9090}

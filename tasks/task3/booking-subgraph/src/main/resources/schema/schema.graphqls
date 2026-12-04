@@ -1,0 +1,19 @@
+type Booking @key(fields: "id") {
+    id: ID!
+    userId: String!
+    hotelId: String!
+    promoCode: String
+    discountPercent: Float
+    price: Float
+    createdAt: String
+    hotel: Hotel
+}
+
+type Hotel @key(fields: "id") @extends {
+    id: ID! @external
+}
+
+type Query {
+    bookingsByUser(userId: String!): [Booking]
+    userBookings(userId: ID!): [Booking!]!
+}

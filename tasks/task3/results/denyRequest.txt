@@ -1,0 +1,35 @@
+curl -s -X POST http://localhost:4000/ \
+  -H "Content-Type: application/json" \
+  -H "userid: test-user-1" \
+  -d '{"query":"query { userBookings(userId: \"test-user-2\") { id } }"}'
+
+
+{
+  "errors": [
+    {
+      "message": "java.lang.SecurityException: Access Denied: You can only view your own bookings (invalid or missing 'userid' header)",
+      "path": [
+        "userBookings"
+      ],
+      "extensions": {
+        "errorType": "INTERNAL",
+        "serviceName": "booking",
+        "code": "DOWNSTREAM_SERVICE_ERROR",
+        "stacktrace": [
+          "GraphQLError: java.lang.SecurityException: Access Denied: You can only view your own bookings (invalid or missing 'userid' header)",
+          "    at Object.err (/app/node_modules/@apollo/federation-internals/dist/error.js:11:32)",
+          "    at downstreamServiceError (/app/node_modules/@apollo/gateway/dist/executeQueryPlan.js:525:120)",
+          "    at /app/node_modules/@apollo/gateway/dist/executeQueryPlan.js:343:59",
+          "    at Array.map (<anonymous>)",
+          "    at sendOperation (/app/node_modules/@apollo/gateway/dist/executeQueryPlan.js:343:44)",
+          "    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)",
+          "    at async /app/node_modules/@apollo/gateway/dist/executeQueryPlan.js:257:49",
+          "    at async executeNode (/app/node_modules/@apollo/gateway/dist/executeQueryPlan.js:201:17)",
+          "    at async /app/node_modules/@apollo/gateway/dist/executeQueryPlan.js:97:35",
+          "    at async /app/node_modules/@apollo/gateway/dist/index.js:112:38"
+        ]
+      }
+    }
+  ],
+  "data": null
+}

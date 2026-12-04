@@ -1,0 +1,47 @@
+@startuml
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Диаграммы C4 Container
+
+Person(user, "Пользователь", "Клиент веб/мобильного приложения")
+Person(analyst, "Аналитик", "Сотрудник отдела аналитики")
+
+System_Boundary(hotelio, "Hotelio (Промежуточное состояние To-Be)") {
+
+    Container(apolloGateway, "Apollo GraphQL Gateway", "Node.js / Apollo Federation", "BFF для личного кабинета, маршрутизация к сабграфам и ACL")
+    Container(subgraphs, "GraphQL Subgraphs", "Node.js", "booking-subgraph, hotel-subgraph (DataLoader), promocode-subgraph")
+
+    Container(bookingService, "Booking Service", "Java / Spring Boot", "Микросервис бронирований: валидация, расчёт цены, gRPC API")
+    ContainerDb(bookingDb, "Booking DB", "PostgreSQL", "Изолированная БД актуальных бронирований")
+
+    Container(bookingHistoryService, "Booking History Service", "Java / Spring Boot", "Консьюмер событий бронирования, агрегация статистики")
+    ContainerDb(analyticsDb, "Analytics DB", "PostgreSQL", "Аналитическая БД статистики бронирований")
+
+    Container(monolith, "Hotelio Monolith", "Java / Spring Boot", "Legacy-приложение: Users, Hotels, Promos, Reviews + gRPC-прокси для POST /api/bookings")
+    ContainerDb(monolithDb, "Monolith DB", "PostgreSQL", "БД пользователей, отелей, отзывов, промокодов и старых бронирований")
+
+    ContainerQueue(kafka, "Apache Kafka", "Kafka", "Шина событий (топик BookingCreated)")
+
+    ' Взаимодействие пользователя
+    Rel(user, apolloGateway, "Запросы личного кабинета", "GraphQL / HTTPS")
+    Rel(user, monolith, "Legacy REST-запросы (поиск, создание брони)", "REST / HTTPS")
+
+    ' BFF слой
+    Rel(apolloGateway, subgraphs, "Федеративные запросы", "GraphQL / HTTP")
+    Rel(subgraphs, bookingService, "Получение бронирований", "gRPC")
+    Rel(subgraphs, monolith, "Получение данных об отелях и промокодах", "REST")
+
+    ' Strangler Fig: Monolith <-> BookingService
+    Rel(monolith, bookingService, "Проксирование создания брони (POST /api/bookings)", "gRPC (port 9090)")
+    Rel(bookingService, monolith, "Валидация user, hotel, review, promoCode", "REST (/api/...)")
+
+    ' Хранение данных и события
+    Rel(bookingService, bookingDb, "Чтение/запись бронирований", "JDBC")
+    Rel(monolith, monolithDb, "Чтение/запись остальных доменов", "JDBC")
+    Rel(bookingService, kafka, "Публикация события BookingCreated", "Kafka Protocol")
+    Rel(bookingHistoryService, kafka, "Чтение событий BookingCreated", "Kafka Protocol")
+    Rel(bookingHistoryService, analyticsDb, "Сохранение статистики", "JDBC")
+}
+
+Rel(analyst, analyticsDb, "Построение отчётов без нагрузки на боевые БД", "SQL")
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title Диаграммы C4 Context
+
+Person(user, "Пользователь", "Ищет отели, оформляет бронирования и просматривает личный кабинет")
+Person(analyst, "Аналитик", "Анализирует статистику бронирований по отелям, пользователям и дням")
+
+System(hotelio, "Платформа Hotelio", "Онлайн-платформа бронирования отелей и апартаментов")
+
+Rel(user, hotelio, "Поиск жилья, бронирование, личный кабинет", "HTTPS (REST / GraphQL)")
+Rel(analyst, hotelio, "Получение агрегированной статистики", "SQL / BI")
+@enduml

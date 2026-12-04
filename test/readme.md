@@ -51,7 +51,7 @@ cd test/
 docker build -t hotelio-tester .
 docker run --rm \                                                                                                                                                                   ok | 4s | 01:49:56
   -e DB_HOST=host.docker.internal \
-  -e DB_PORT=5432 \
+  -e DB_PORT=5433 \
   -e DB_NAME=hotelio \
   -e DB_USER=hotelio \
   -e DB_PASSWORD=hotelio \
