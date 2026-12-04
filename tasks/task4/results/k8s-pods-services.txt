@@ -1,0 +1,8 @@
+ kubectl get pods
+NAME                               READY   STATUS    RESTARTS   AGE
+booking-service-66f876d9f7-9zpjg   1/1     Running   0          2m14s
+
+kubectl get services
+NAME              TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+booking-service   ClusterIP   10.98.90.132   <none>        80/TCP    2m29s
+kubernetes        ClusterIP   10.96.0.1      <none>        443/TCP   31d

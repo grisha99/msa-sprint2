@@ -1,0 +1,21 @@
+=== STAGE: unit-test ===
+=== STAGE: build ===
+=== STAGE: test ===
+9d111c5857f3497d6db1a8c5674dcea072347869b6766a41b057475d1619140e
+pong (Feature X enabled)
+{"status":"UP"}
+{"status":"READY"}
+Feature X is enabled!
+booking-service-test
+=== STAGE: deploy ===
+Switched to context "docker-desktop".
+Release "booking-service" has been upgraded. Happy Helming!
+NAME: booking-service
+LAST DEPLOYED: Fri Dec  4 14:00:35 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+=== STAGE: tag ===
+Created tag: release-20261204-140036
+✅ ALL PIPELINE STAGES PASSED!

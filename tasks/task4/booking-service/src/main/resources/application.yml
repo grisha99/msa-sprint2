@@ -1,0 +1,6 @@
+server:
+  port: 8080
+
+feature:
+  x:
+    enabled: ${ENABLE_FEATURE_X:false}

@@ -1,0 +1,46 @@
+stages:
+  - unit-test
+  - build
+  - test
+  - deploy
+  - tag
+
+variables:
+  IMAGE_TAG: latest
+  IMAGE_NAME: booking-service
+
+unit-test:
+  stage: unit-test
+  script:
+    - docker run --rm -v "$(pwd)/booking-service:/app" -w /app gradle:8.7-jdk17 gradle test --no-daemon
+
+build:
+  stage: build
+  script:
+    - docker build -t $IMAGE_NAME:$IMAGE_TAG ./booking-service
+
+test:
+  stage: test
+  script:
+    - docker rm -f booking-service-test || true
+    - docker run -d --name booking-service-test -p 8089:8080 -e ENABLE_FEATURE_X=true $IMAGE_NAME:$IMAGE_TAG
+    - sleep 10
+    - curl -f http://localhost:8089/ping
+    - curl -f http://localhost:8089/health
+    - curl -f http://localhost:8089/ready
+    - curl -f http://localhost:8089/feature
+    - docker rm -f booking-service-test
+
+deploy:
+  stage: deploy
+  script:
+    - kubectl config use-context docker-desktop
+    - helm upgrade --install booking-service ./helm/booking-service -f ./helm/booking-service/values-staging.yaml
+
+tag:
+  stage: tag
+  script:
+    - TAG_NAME="release-$(date +%Y%m%d-%H%M%S)"
+    - echo "Creating git tag $TAG_NAME"
+    - git tag -f "$TAG_NAME"
+ 
