@@ -1,0 +1,27 @@
+server:
+  port: 8081
+
+grpc:
+  server:
+    port: 9090
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://booking-db:5432/booking}
+    username: ${SPRING_DATASOURCE_USERNAME:booking}
+    password: ${SPRING_DATASOURCE_PASSWORD:booking}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      
+monolith:
+  url: ${MONOLITH_URL:http://monolith:8080}
+  
+kafka:
+  topic: ${KAFKA_TOPIC:booking-events}
